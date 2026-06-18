@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Loyalty Points System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎁 Customer Loyalty Points System</h1>
+            <p class="subtitle">Manage your loyalty points efficiently</p>
+        </header>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('register')">Register</button>
+            <button class="tab-btn" onclick="showTab('addSpend')">Add Points</button>
+            <button class="tab-btn" onclick="showTab('addBonus')">Add Bonus</button>
+            <button class="tab-btn" onclick="showTab('redeem')">Redeem</button>
+            <button class="tab-btn" onclick="showTab('view')">View All</button>
+            <button class="tab-btn" onclick="showTab('summary')">Summary</button>
+        </div>
+
+        <div id="register" class="tab-content active">
+            <h2>Register New Customer</h2>
+            <form class="form">
+                <input type="text" id="regName" placeholder="Name" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="tel" id="regPhone" placeholder="Phone">
+                <button type="button" onclick="registerCustomer()" class="btn">Register</button>
+            </form>
+            <div id="regMsg" class="message"></div>
+        </div>
+
+        <div id="addSpend" class="tab-content">
+            <h2>Add Points from Spending</h2>
+            <form class="form">
+                <input type="number" id="spendId" placeholder="Customer ID" required>
+                <input type="number" id="spendAmt" placeholder="Amount (₹)" step="0.01" required>
+                <button type="button" onclick="addSpend()" class="btn">Add Points</button>
+            </form>
+            <div id="spendMsg" class="message"></div>
+        </div>
+
+        <div id="addBonus" class="tab-content">
+            <h2>Add Bonus Points</h2>
+            <form class="form">
+                <input type="number" id="bonusId" placeholder="Customer ID" required>
+                <input type="number" id="bonusPts" placeholder="Bonus Points" step="0.01" required>
+                <button type="button" onclick="addBonus()" class="btn">Add Bonus</button>
+            </form>
+            <div id="bonusMsg" class="message"></div>
+        </div>
+
+        <div id="redeem" class="tab-content">
+            <h2>Redeem Points</h2>
+            <form class="form">
+                <input type="number" id="redeemId" placeholder="Customer ID" required>
+                <input type="number" id="redeemPts" placeholder="Points to Redeem" step="0.01" required>
+                <button type="button" onclick="redeemPoints()" class="btn">Redeem</button>
+            </form>
+            <div id="redeemMsg" class="message"></div>
+        </div>
+
+        <div id="view" class="tab-content">
+            <h2>All Customers</h2>
+            <button onclick="viewAllCustomers()" class="btn">Load</button>
+            <div id="custList"></div>
+        </div>
+
+        <div id="summary" class="tab-content">
+            <h2>Customer Summary</h2>
+            <form class="form">
+                <input type="number" id="summaryId" placeholder="Customer ID" required>
+                <button type="button" onclick="getCustomerSummary()" class="btn">Get Summary</button>
+            </form>
+            <div id="summaryMsg" class="message"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
